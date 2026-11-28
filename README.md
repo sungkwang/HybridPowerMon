@@ -1,5 +1,7 @@
 # HybridPowerMon
 
+English | [한국어](README.ko.md)
+
 A [TrafficMonitor](https://github.com/zhongyang219/TrafficMonitor) plugin for hybrid-graphics laptops (integrated GPU plus NVIDIA dGPU). It shows NVIDIA GPU usage, memory, temperature and power **without keeping the dGPU awake**, plus CPU package power and battery charge/discharge power.
 
 ## Why
