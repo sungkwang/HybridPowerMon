@@ -4,6 +4,12 @@ English | [한국어](README.ko.md)
 
 A [TrafficMonitor](https://github.com/zhongyang219/TrafficMonitor) plugin for hybrid-graphics laptops (integrated GPU plus NVIDIA dGPU). It shows NVIDIA GPU usage, memory, temperature and power **without keeping the dGPU awake**, plus CPU package power and battery charge/discharge power.
 
+| dGPU asleep (D3) | GPU under load |
+|---|---|
+| ![TrafficMonitor taskbar with the dGPU asleep](docs/taskbar-gpu-asleep.png) | ![TrafficMonitor taskbar with the GPU under load](docs/taskbar-gpu-load.png) |
+
+HybridPowerMon items in these screenshots: CPU package power (first row, fourth column), and GPU temperature, GPU memory, GPU power and battery power (second row, from the second column). While the GPU sleeps they show `--`, `0.0 GB` and `0 W`. Battery power is `0.0 W` because the laptop was plugged in and full. The other items come from TrafficMonitor itself and another plugin.
+
 ## Why
 
 On a hybrid laptop the NVIDIA GPU powers off (runtime D3) when nothing uses it. A monitor that reads the GPU directly every second wakes it each time. In testing this included `nvidia-smi`, TrafficMonitor's LibreHardwareMonitor-based HardwareMonitor plugin, and the PowerMon plugin's GPU items. Measured on one laptop (on battery, internal display, idle desktop):

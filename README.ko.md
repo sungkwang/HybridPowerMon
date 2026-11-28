@@ -6,6 +6,12 @@
 
 하이브리드 그래픽 노트북(내장 GPU와 NVIDIA dGPU를 함께 쓰는 노트북)용 [TrafficMonitor](https://github.com/zhongyang219/TrafficMonitor) 플러그인입니다. NVIDIA GPU 사용률, 메모리, 온도, 전력을 **dGPU를 깨우지 않고** 표시하며, CPU 패키지 전력과 배터리 충전/방전 전력도 함께 보여 줍니다.
 
+| dGPU 수면(D3) | GPU 부하 중 |
+|---|---|
+| ![dGPU가 잠든 상태의 TrafficMonitor 작업 표시줄](docs/taskbar-gpu-asleep.png) | ![GPU 부하 중인 TrafficMonitor 작업 표시줄](docs/taskbar-gpu-load.png) |
+
+스크린샷에서 HybridPowerMon 항목은 첫째 줄 넷째 칸의 CPU 패키지 전력, 그리고 둘째 줄 둘째 칸부터의 GPU 온도, GPU 메모리, GPU 전력, 배터리 전력입니다. GPU가 자는 동안에는 `--`, `0.0 GB`, `0 W`로 표시됩니다. 배터리 전력이 `0.0 W`인 것은 전원을 연결한 채 완충 상태였기 때문입니다. 나머지 항목은 TrafficMonitor 자체와 다른 플러그인의 것입니다.
+
 ## 만든 이유
 
 하이브리드 노트북의 NVIDIA GPU는 쓰는 프로그램이 없으면 전원이 꺼집니다(runtime D3). 그런데 GPU를 1초마다 직접 조회하는 모니터링 도구는 조회할 때마다 GPU를 깨웁니다. 시험에서는 `nvidia-smi`, TrafficMonitor의 LibreHardwareMonitor 기반 HardwareMonitor 플러그인, PowerMon 플러그인의 GPU 항목이 모두 그랬습니다. 노트북 한 대에서 측정한 값입니다(배터리 사용, 내장 화면, 바탕 화면 idle).
