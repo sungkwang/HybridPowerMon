@@ -1,0 +1,1 @@
+`PluginInterface.h` is the plugin interface of [TrafficMonitor](https://github.com/zhongyang219/TrafficMonitor) (V1.86, plugin API 7), copyright Zhong Yang, distributed under the "Anti 996" License in `LICENSE-TrafficMonitor`. It is unmodified.
